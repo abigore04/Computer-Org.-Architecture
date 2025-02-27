@@ -1,12 +1,50 @@
 # Homework 1 Solution Manual
 ---
+```assembly
+.global _start
+_start:
+
+step0:
+	mov r0, #2
+	mov r1, #10
+	
+step1:	
+	cmp r0, r1
+	beq step10
+	add r0, #2
+	
+step2:	
+	cmp r0, r1
+	beq step10
+	add r0, #2
+	
+step3:	
+	cmp r0, r1
+	beq step10
+	add r0, #2
+	
+step4:	
+	cmp r0, r1
+	beq step10
+	add r0, #2
+
+step5:	
+	cmp r0, r1
+	beq step10
+	add r0, #2
+	
+step10:
+	svc 2
+```
+---
 ## 1. Explain what this program does and how it does it. Provide as much details as possible (expected word count 100) [25 marks]
 The fourth line of our program represents the first "executive step", `step0:`
 ```assembly
-mov r0, #2
-mov r1, #10
+step0:
+	mov r0, #2
+	mov r1, #10
 ```
-Here, we can observe our program's "starting point" where, using the "move" (`mov`) instruction, we initialize our register `r0` with an immediate value of **2**, using the immediate value indicator **`#`**. Next, we do the similar thing, but with the value **10** and register `r1`.<br><br>
+Here, we can observe our program's "starting point" where, using the "move" (`mov`) instruction, we initialize our register `r0` with an immediate value of **2**, using the immediate value indicator `#`. Next, we do the similar thing, but with the value **10** and register `r1`.<br><br>
 From `step1:` till `step5:` we can notice the repetition of the same 3 lines of code:
 ```assembly
 cmp r0, r1
@@ -14,9 +52,10 @@ beq step10
 add r0, #2
 ```
 1. The first line in this block of code, `cmp r0, r1`, is responsible for comparing the values of two registers, `r0` and `r1`, using the "compare" (`cmp`) instruction. By subtracting the value of `r1` from the value of `r0`, `cmp` updates the condition flags (**NZCV**), which are used in subsequent conditional instruction. It is worth mentioning that by doing so, `cmp` does not store any value.<br><br>
-2. The next instruction, `beq` ("Branch If Equal) in `beq step10`, will check if the **Z** (Zero) flag is set to **1**, and if so, we will jump into (*branch to*) `step10:`
+2. The next instruction, `beq` ("Branch if Equal) in `beq step10`, will check if the **Z** (Zero) flag is set to **1**, and if so, we will jump into (*branch to*) `step10:`
 ```assembly
-svc 2
+step10:
+	svc 2
 ```
 where our program will make a system call and will end, using the `svc 2` instruction. Otherwise, we will continue with the next line of code.<br><br>
 3. The last line of our 3-line code snippet, `add r0, #2`, takes care of the arithmetic manipulation. Using the `add` instruction, we simply increase the value of the `r0` register by **2**.<br><br>

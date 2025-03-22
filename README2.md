@@ -98,10 +98,13 @@ The `convert_to_lower` function is responsible for the conversion of a string to
 The process is similar to the one in `convert_to_upper`. Only differences are that we use the range between uppercase `A` and `Z`, and we use `add r3, r3, #32` instead of `sub`.
 
 ## 4. Test Cases and Results
-The `.data` section defines the input strings and reserves space for the results:
+The `.data` section defines the input strings (test cases) and reserves space for the future results:
 - `test_case_1` and `test_case_2` are the input strings containing mixed-case characters to test if our program performs as expected.
 - `output_upper_1`, `output_lower_1`, `output_upper_2`, `output_lower_2` are buffers of 256 bytes each to store the converted strings.
 
+## Photo Proofs
+![Screenshot 2025-03-22 232022](https://github.com/user-attachments/assets/042233c2-99db-4b92-a5ea-8db1a3c94aad)
+![Screenshot 2025-03-22 232045](https://github.com/user-attachments/assets/d55d6ace-965f-4fa5-8c7f-82f66c60c6d4)
 
 
 

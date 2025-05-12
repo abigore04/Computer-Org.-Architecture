@@ -62,3 +62,48 @@ e4008008  1110 01 0 0 0 0 0 0 0000 1000 000000001000   Memory instructions
 
 eafffff0  1110 10 10 111111111111111111110000          Branch instructions
 
+### What we know
+- Op-Codes:
+  - 00: Data-processing instruction
+  - 01: Memory instruction
+  - 10: Branch instruction
+
+- Instruction Formats:
+1. Data-Processing Format:
+cond | 00 | I | opcode | S | Rn | Rd | Src2
+
+2. Memory Instruction Format:
+cond | 01 | I | P | U | B | W | L | Rn | Rd | Offset
+
+3. Branch Instruction Format:
+cond | 10 | L | Offset
+
+### Implementation
+
+#### Data-Processing Instructions
+
+Instructions in this category can be identified when bits `[27:26]` are set to `00`. These are primarily arithmetic or logical operations. Key points:
+* Operand type: Bit 25 tells us if the second operand is immediate (`1`) or comes from a register (`0`).
+* Multiplication: Detected via a unique bit pattern in positions `[7:4]`.
+* Flag updates: The S bit determines whether condition flags are modified.
+* Sources: Details found in slides.
+
+
+#### Memory Instructions
+
+These are marked by `01` in bits `[27:26]`, indicating load/store operations. To decode:
+- Instruction type: Bits L (bit 20) and B (bit 22) distinguish between LDR, STR, LDRB, and STRB.
+- Offset behavior: Bits P (bit 24) and W (bit 21) define pre/post-indexing.
+- Direction: Bit U (bit 23) reveals whether the offset is added or subtracted.
+- Register fields: Base and source/destination registers are extracted from specific instruction segments.
+- Sources: Explained in lecture recordings.
+
+#### Branch Instructions
+
+Branch instructions use `10` in bits `[27:26]` as their identifier. Bits `[25:24]` reveal the type:
+- BL/B: If bit 24 is set, the instruction is `BL`, which saves the return address in `lr`. Otherwise, it's a standard `B`.
+- Jump calculation: The branch offset is sign-extended, adjusted with two’s complement if negative, and added to PC+8.
+- Sources: Explained in lecture recordings.
+
+
+

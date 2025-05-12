@@ -1,6 +1,7 @@
 ### Bonus Video
-Part 1: https://www.youtube.com/watch?v=DVHaj6sP8ts&ab_channel=FaridIbadov
-Part 2: https://www.youtube.com/watch?v=dEFDK3LwXZU&ab_channel=FaridIbadov
+
+1. Part 1: https://www.youtube.com/watch?v=DVHaj6sP8ts&ab_channel=FaridIbadov
+2. Part 2: https://www.youtube.com/watch?v=dEFDK3LwXZU&ab_channel=FaridIbadov
 
 # Homework 4 Solution
 ---
